@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>ATM desing system</h1>
+    <script>
+        var balance = 5000;
+        var pin = 1234
+
+        let enterPin = parseInt(prompt("enter a pin"));
+        if (enterPin === pin) {
+
+            let choice
+            do {
+                choice = parseInt(prompt("\n1. check balance\n2. Deposit\n3. Withdraw\n4. Change Pin\n5. Exit\n Enter Your choice"))
+
+                switch (choice) {
+                    case 1:
+                        console.log("Your balance is :", balance)
+                        break;
+
+                    case 2:
+                        var deposit = parseInt(prompt("enter amount to deposit"))
+                        if (deposit > 0) {
+                            balance = balance + deposit
+                            console.log("deposited :", deposit)
+                            console.log("After deposit balance is : ", balance)
+                        } else {
+                            console.log("invalid amount")
+                        }
+                        break;
+                    case 3:
+                        var withdraw = parseInt(prompt("enter amount to withdraw"))
+                        if (withdraw > 0 && withdraw <= balance) {
+                            balance = balance - withdraw
+                            console.log("After withdraw Balance amount is : ", balance)
+                        } else {
+                            console.log("Insufficient balance or invalid amount!")
+                        }
+                        break;
+                    case 4:
+                        var oldpin = parseInt(prompt("Enter Old pin"))
+
+                        if (oldpin == pin) {
+                            var newpin = parseInt(prompt("Enter New pin"))
+                            var confirmpin = parseInt(prompt("Re-enter or confirm the pin"))
+
+                            if (newpin == confirmpin) {
+                                pin = newpin
+                                console.log("pin changed successfully.")
+                            } else {
+                                console.log("Pin does not match.")
+                            }
+                        } else {
+                            console.log("Wrong old pin")
+                        }
+                        break;
+
+                    case 5:
+                        console.log("thank for using ATM")
+                        break;
+                    default:
+                        console.log("Invalid choice!")
+
+                }
+
+            } while (choice !== 5)
+
+        } else {
+            console.log("Incorrect Pin");
+
+        }
+    </script>
+</body>
+
+</html>
